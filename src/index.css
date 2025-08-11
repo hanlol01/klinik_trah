@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Calendar styles */
+.fc {
+  font-family: inherit;
+}
+
+.fc-toolbar {
+  margin-bottom: 1rem;
+}
+
+.fc-toolbar h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.fc-button {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.fc-button:hover:not(:disabled) {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.fc-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fc-day-today {
+  background-color: #eff6ff !important;
+}
+
+.fc-daygrid-day:hover {
+  background-color: #f8fafc;
+}
+
+.fc-event {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+  color: white;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.fc-event:hover {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.fc-daygrid-event {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+  color: white;
+}
+
+.calendar-day-cell {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.calendar-day-cell:hover {
+  background-color: #f1f5f9;
+}
+
+.calendar-day-today {
+  background-color: #dbeafe;
+}
+
+.calendar-schedule-item {
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-top: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.calendar-schedule-item:hover {
+  background-color: #2563eb;
+  color: white;
+}
+
+/* Print styles untuk surat keterangan */
+@media print {
+  /* Sembunyikan elemen yang tidak perlu di print */
+  button,
+  nav,
+  header,
+  footer,
+  .sidebar,
+  .bg-gray-100,
+  h4.print\\:hidden {
+    display: none !important;
+  }
+  
+  /* Reset body untuk print */
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    font-family: 'Times New Roman', serif !important;
+  }
+  
+  /* Styling khusus untuk surat keterangan saat print */
+  #surat-keterangan-preview {
+    display: block !important;
+    visibility: visible !important;
+    background: white !important;
+    padding: 2cm !important;
+    margin: 0 auto !important;
+    max-width: 21cm !important;
+    height: auto !important;
+    box-shadow: none !important;
+    border: none !important;
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+  }
+  
+  /* Pastikan semua elemen dalam preview terlihat */
+  #surat-keterangan-preview * {
+    visibility: visible !important;
+    color: black !important;
+  }
+  
+  /* Pastikan flexbox dan grid tetap berfungsi */
+  #surat-keterangan-preview .flex {
+    display: flex !important;
+  }
+  
+  #surat-keterangan-preview .grid {
+    display: grid !important;
+  }
+  
+  #surat-keterangan-preview .items-center {
+    align-items: center !important;
+  }
+  
+  #surat-keterangan-preview .items-start {
+    align-items: flex-start !important;
+  }
+  
+  #surat-keterangan-preview .text-right {
+    text-align: right !important;
+  }
+  
+  #surat-keterangan-preview .text-center {
+    text-align: center !important;
+  }
+  
+  /* Pastikan grid columns berfungsi */
+  #surat-keterangan-preview .grid-cols-\[120px_1fr\] {
+    grid-template-columns: 120px 1fr !important;
+  }
+  
+  /* Pastikan spacing berfungsi */
+  #surat-keterangan-preview .space-y-2 > * + * {
+    margin-top: 0.5rem !important;
+  }
+  
+  #surat-keterangan-preview .space-y-4 > * + * {
+    margin-top: 1rem !important;
+  }
+  
+  /* Pastikan surat keterangan tidak terpotong */
+  #surat-keterangan-preview {
+    orphans: 4 !important;
+    widows: 4 !important;
+  }
+  
+  /* Tambahkan margin untuk print */
+  @page {
+    margin: 0 !important;
+    size: A4 portrait !important;
+  }
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .calendar-schedule-item {
+    font-size: 0.75rem;
+    padding: 1px 2px;
+  }
+  
+  .fc-toolbar {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .fc-toolbar-chunk {
+    display: flex;
+    justify-content: center;
+  }
+}
