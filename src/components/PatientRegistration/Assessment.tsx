@@ -429,6 +429,7 @@ const Assessment: React.FC<AssessmentProps> = ({
         selectedTindakan,
         selectedResep,
         caraBayar,
+        dokter: registrationFormData?.dokter || '',
       };
 
       console.log("Saving assessment data:", assessmentData);

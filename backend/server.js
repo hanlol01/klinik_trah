@@ -1228,6 +1228,8 @@ app.get("/assessments/detail/:id", async (req, res) => {
 // Create assessment (multiple records for multiple tindakan)
 app.post("/assessments", async (req, res) => {
   try {
+    console.log("Received assessment data:", JSON.stringify(req.body, null, 2));
+    
     const {
       patient_id,
       formData,
@@ -1236,6 +1238,7 @@ app.post("/assessments", async (req, res) => {
       selectedTindakan,
       selectedResep,
       caraBayar = "Cash",
+      dokter,
     } = req.body;
 
     if (!patient_id) {
@@ -1262,7 +1265,7 @@ app.post("/assessments", async (req, res) => {
         RETURNING *`,
         [
           patient_id,
-          "drg. Moehammad Fahrul Rozi, Sp.Ort", // Default doctor
+          dokter,
           tindakan.nama, // Assessment field contains treatment name
           formData.keluhanUtama,
           formData.alergiObat,
